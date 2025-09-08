@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- <!-- <!-- <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- <title>Responsive Grid Image Gallery</title> -->
+  <style> -->
+    :root {
+      --gap: 1rem;
+      --maxw: 1100px;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: #0f172a; /* slate-900 */
+      color: #e2e8f0;      /* slate-200 */
+      line-height: 1.5;
+    }
+    .wrapper {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+    h1 { 
+      margin: 0 0 0.25rem; 
+      font-size: clamp(1.25rem, 1rem + 2vw, 2rem);
+    }
+    .sub { margin: 0 0 1.25rem; opacity: .8; }
+
+    /* Grid: mobile-first (1 column) */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr; /* 1 column on mobile */
+      gap: var(--gap);
+    }
+
+    /* Tablet (≥600px): 2 columns */
+    @media (min-width: 600px) {
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Desktop (≥1024px): 3 columns */
+    @media (min-width: 1024px) {
+      .gallery { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Card styles */
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: #111827; /* gray-900 (fallback while loading) */
+      box-shadow: 0 6px 18px rgba(0,0,0,.25);
+      transition: transform .15s ease;
+    }
+    .card:focus-within, .card:hover { transform: translateY(-2px); }
+
+    /* Create a consistent height with aspect-ratio; image fills via object-fit */
+    .card::before { content: ""; display: block; aspect-ratio: 4 / 3; }
+
+    .card img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s ease;
+    }
+    .card:hover img { transform: scale(1.05); }
+
+    .card figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: .5rem .75rem;
+      font-size: .9rem;
+      color: white;
+      background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.65));
+    }
+    .card a { position: absolute; inset: 0; color: inherit; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>Responsive Grid Gallery</h1>
+    <p class="sub">Resize the window to see it switch from 1 → 2 → 3 columns. Replace image <code>src</code> with your own.</p>
+
+    <section class="gallery">
+      <!-- Card 1 -->
+      <figure class="card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop" alt="Mountain at sunrise" />
+        <figcaption>Mountain at sunrise</figcaption>
+        <a href="#" aria-label="Open Mountain at sunrise"></a>
+      </figure>
+
+      <!-- Card 2 -->
+      <figure class="card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop" alt="Ocean waves" />
+        <figcaption>Ocean waves</figcaption>
+        <a href="#" aria-label="Open Ocean waves"></a>
+      </figure>
+
+      <!-- Card 3 -->
+      <figure class="card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=1600&auto=format&fit=crop" alt="City skyline at night" />
+        <figcaption>City skyline</figcaption>
+        <a href="#" aria-label="Open City skyline"></a>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1600&auto=format&fit=crop" alt="Forest trail" />
+        <figcaption>Forest trail</figcaption>
+        <a href="#" aria-label="Open Forest trail"></a>
+      </figure>
+
+      <!-- Card 5 -->
+      <figure class="card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1469474968028-8f0e8a6a072b?q=80&w=1600&auto=format&fit=crop" alt="Desert dunes" />
+        <figcaption>Desert dunes</figcaption>
+        <a href="#" aria-label="Open Desert dunes"></a>
+      </figure>
+
+      <!-- Card 6 -->
+      <figure class="card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop" alt="Cozy workspace" />
+        <figcaption>Cozy workspace</figcaption>
+        <a href="#" aria-label="Open Cozy workspace"></a>
+      </figure>
+
+      <!-- Card 7 -->
+      <figure class="card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1517816743773-6e0fd518b4a6?q=80&w=1600&auto=format&fit=crop" alt="Snowy cabin" />
+        <figcaption>Snowy cabin</figcaption>
+        <a href="#" aria-label="Open Snowy cabin"></a>
+      </figure>
+
+      <!-- Card 8 -->
+      <figure class="card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?q=80&w=1600&auto=format&fit=crop" alt="Fresh berries" />
+        <figcaption>Fresh berries</figcaption>
+        <a href="#" aria-label="Open Fresh berries"></a>
+      </figure>
+
+      <!-- Card 9 -->
+      <figure class="card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1453728013993-6d66e9c9123a?q=80&w=1600&auto=format&fit=crop" alt="Books and coffee" />
+        <figcaption>Books & coffee</figcaption>
+        <a href="#" aria-label="Open Books and coffee"></a>
+      </figure>
+    </section>
+  </div>
+</body>
+</html> -->
+
+</body>
+</html> -->
